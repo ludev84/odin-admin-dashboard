@@ -1,6 +1,6 @@
 :root {
     --primary-blue: #0094cf;
-    --secondary-yellow: #0094cf;
+    --secondary-yellow: rgb(240 180 41);
     --bg-gray: #e0e8ef;
     --bg-white: #ffffff;
     --primary-button: #0094cf;
@@ -36,7 +36,6 @@ body {
 
 .container>.main {
     background-color: var(--bg-gray);
-    ;
     grid-row: 2 / 3;
     grid-column: 2 / 3;
 }
@@ -188,6 +187,7 @@ input {
     grid-row: 2 / 3;
     justify-self: start;
     align-self: start;
+    min-width: 0;
 }
 
 /* 2.4 Header action buttons */
@@ -207,6 +207,57 @@ input {
     font-weight: 600;
     padding: .6rem 2rem;
     border-radius: 2rem;
+}
+
+/* 3. Main content. */
+/* Keep cards as subgrid option. Titles are part of main grid */
+/* This is a subgrid. It is part of a grid already. Just like the other ones. */
+/* 
+    1. Sidebar, used flexbox. Shoud've used grid
+    2. Header. Used grid and flex to center some elements. It was messy
+
+   The user name does not wrap/reflow and main projects does not shrink more
+   */
+
+.main {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr;
+    grid-template-rows: 1.2rem 55% 1.2rem 1fr;
+    gap: 1rem 1.3rem;
+    padding: 1.3rem;
+}
+
+.main-title-text-projects {
+    grid-column: 1;
+}
+
+.main-title-text-announcements {
+    grid-column: 2;
+}
+
+.main-title-text-trending {
+    grid-row: 3;
+}
+
+.main .projects {
+    background-color: var(--secondary-yellow);
+    grid-row: 2 / 5;
+}
+
+.main .announcements {
+    background-color: antiquewhite;
+    grid-row: 2;
+}
+
+.main .trending {
+    background-color: darkcyan;
+    grid-column: 2;
+    grid-row: 4;
+}
+
+.text-title {
+    font-size: 1.4rem;
+    font-weight: 400;
 }
 
 /* Form elements */
