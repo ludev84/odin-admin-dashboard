@@ -4,6 +4,7 @@
     --bg-gray: #e0e8ef;
     --bg-white: #ffffff;
     --primary-button: #0094cf;
+    --text-gray: rgb(99 99 99);
     --filter-white: invert(100%) sepia(0%) saturate(7500%) hue-rotate(72deg) brightness(99%) contrast(99%);
     --filter-black: invert(0%) sepia(60%) saturate(0%) hue-rotate(258deg) brightness(99%) contrast(105%);
 }
@@ -240,8 +241,16 @@ input {
 }
 
 .main .projects {
-    background-color: var(--secondary-yellow);
+    background-color: var(--bg-gray);
     grid-row: 2 / 5;
+    overflow: auto;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-rows: repeat(3, 30%);
+    grid-auto-rows: 30%;
+    gap: 1.3rem;
+    padding: .1em;
 }
 
 .main .announcements {
@@ -258,6 +267,39 @@ input {
 .text-title {
     font-size: 1.4rem;
     font-weight: 400;
+}
+
+/* 3.1 Main Cards */
+
+.card {
+    background-color: var(--bg-white);
+    padding: 1.5rem 1rem;
+    border-radius: 7px;
+    border-left:var(--secondary-yellow) 7px solid;
+
+    display: grid;
+}
+
+.card-icon {
+    height: 1.5rem;
+    filter: var(--filter-black);
+    /* padding-left: 1rem; */
+}
+
+.card .card-title {
+    font-weight: 600;
+}
+
+.card .card-main {
+    color: var(--text-gray);
+    font-weight: 500;
+    /* margin-bottom: 2rem; */
+}
+
+.card .card-icons {
+    align-self: end;
+    justify-self: end;
+    /* padding-right: 1rem; */
 }
 
 /* Form elements */
